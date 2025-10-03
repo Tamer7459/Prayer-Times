@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>مواقيت الصلاة - Prayer Times</title>
+        <link rel="stylesheet" href="styles.css" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+        />
+    </head>
+    <body>
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-mosque"></i>
+                        <h1
+                            class="logo-text"
+                            data-ar="مواقيت الصلاة"
+                            data-en="Prayer Times"
+                        >
+                            مواقيت الصلاة
+                        </h1>
+                    </div>
+                    <div class="language-toggle">
+                        <button id="langToggle" class="lang-btn">
+                            <i class="fas fa-globe"></i>
+                            <span data-ar="English" data-en="العربية"
+                                >English</span
+                            >
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Date and Time Display -->
+                <div class="date-section">
+                    <div class="date-card">
+                        <i class="fas fa-calendar-alt"></i>
+                        <div class="date-info">
+                            <h2
+                                class="date-title"
+                                data-ar="تاريخ اليوم"
+                                data-en="Today's Date"
+                            >
+                                تاريخ اليوم
+                            </h2>
+                            <p class="current-date" id="currentDate"></p>
+                        </div>
+                    </div>
+                    <div class="time-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="time-info">
+                            <h2
+                                class="time-title"
+                                data-ar="الوقت الحالي"
+                                data-en="Current Time"
+                            >
+                                الوقت الحالي
+                            </h2>
+                            <p class="current-time" id="currentTime"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- City Selection -->
+                <div class="city-section">
+                    <div class="city-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div class="city-info">
+                            <h3
+                                class="city-title"
+                                data-ar="اختر المدينة"
+                                data-en="Select City"
+                            >
+                                اختر المدينة
+                            </h3>
+                            <select id="citySelect" class="city-select">
+                                <option
+                                    value="Adrar"
+                                    data-ar="1. أدرار"
+                                    data-en="1. Adrar"
+                                >
+                                    1. أدرار
+                                </option>
+                                <option
+                                    value="Chlef"
+                                    data-ar="2. الشلف"
+                                    data-en="2. Chlef"
+                                >
+                                    2. الشلف
+                                </option>
+                                <option
+                                    value="Laghouat"
+                                    data-ar="3. الأغواط"
+                                    data-en="3. Laghouat"
+                                >
+                                    3. الأغواط
+                                </option>
+                                <option
+                                    value="OumElBouaghi"
+                                    data-ar="4. أم البواقي"
+                                    data-en="4. Oum El Bouaghi"
+                                >
+                                    4. أم البواقي
+                                </option>
+                                <option
+                                    value="Batna"
+                                    data-ar="5. باتنة"
+                                    data-en="5. Batna"
+                                >
+                                    5. باتنة
+                                </option>
+                                <option
+                                    value="Bejaia"
+                                    data-ar="6. بجاية"
+                                    data-en="6. Béjaïa"
+                                >
+                                    6. بجاية
+                                </option>
+                                <option
+                                    value="Biskra"
+                                    data-ar="7. بسكرة"
+                                    data-en="7. Biskra"
+                                >
+                                    7. بسكرة
+                                </option>
+                                <option
+                                    value="Bechar"
+                                    data-ar="8. بشار"
+                                    data-en="8. Béchar"
+                                >
+                                    8. بشار
+                                </option>
+                                <option
+                                    value="Blida"
+                                    data-ar="9. البليدة"
+                                    data-en="9. Blida"
+                                >
+                                    9. البليدة
+                                </option>
+                                <option
+                                    value="Bouira"
+                                    data-ar="10. البويرة"
+                                    data-en="10. Bouira"
+                                >
+                                    10. البويرة
+                                </option>
+                                <option
+                                    value="Tamanrasset"
+                                    data-ar="11. تامنراست"
+                                    data-en="11. Tamanrasset"
+                                >
+                                    11. تامنراست
+                                </option>
+                                <option
+                                    value="Tebessa"
+                                    data-ar="12. تبسة"
+                                    data-en="12. Tébessa"
+                                >
+                                    12. تبسة
+                                </option>
+                                <option
+                                    value="Tlemcen"
+                                    data-ar="13. تلمسان"
+                                    data-en="13. Tlemcen"
+                                >
+                                    13. تلمسان
+                                </option>
+                                <option
+                                    value="Tiaret"
+                                    data-ar="14. تيارت"
+                                    data-en="14. Tiaret"
+                                >
+                                    14. تيارت
+                                </option>
+                                <option
+                                    value="TiziOuzou"
+                                    data-ar="15. تيزي وزو"
+                                    data-en="15. Tizi Ouzou"
+                                >
+                                    15. تيزي وزو
+                                </option>
+                                <option
+                                    value="Algiers"
+                                    data-ar="16. الجزائر"
+                                    data-en="16. Algiers"
+                                >
+                                    16. الجزائر
+                                </option>
+                                <option
+                                    value="Djelfa"
+                                    data-ar="17. الجلفة"
+                                    data-en="17. Djelfa"
+                                >
+                                    17. الجلفة
+                                </option>
+                                <option
+                                    value="Jijel"
+                                    data-ar="18. جيجل"
+                                    data-en="18. Jijel"
+                                >
+                                    18. جيجل
+                                </option>
+                                <option
+                                    value="Setif"
+                                    data-ar="19. سطيف"
+                                    data-en="19. Sétif"
+                                >
+                                    19. سطيف
+                                </option>
+                                <option
+                                    value="Saida"
+                                    data-ar="20. سعيدة"
+                                    data-en="20. Saïda"
+                                >
+                                    20. سعيدة
+                                </option>
+                                <option
+                                    value="Skikda"
+                                    data-ar="21. سكيكدة"
+                                    data-en="21. Skikda"
+                                >
+                                    21. سكيكدة
+                                </option>
+                                <option
+                                    value="SidiBelAbbes"
+                                    data-ar="22. سيدي بلعباس"
+                                    data-en="22. Sidi Bel Abbès"
+                                >
+                                    22. سيدي بلعباس
+                                </option>
+                                <option
+                                    value="Annaba"
+                                    data-ar="23. عنابة"
+                                    data-en="23. Annaba"
+                                >
+                                    23. عنابة
+                                </option>
+                                <option
+                                    value="Guelma"
+                                    data-ar="24. قالمة"
+                                    data-en="24. Guelma"
+                                >
+                                    24. قالمة
+                                </option>
+                                <option
+                                    value="Constantine"
+                                    data-ar="25. قسنطينة"
+                                    data-en="25. Constantine"
+                                >
+                                    25. قسنطينة
+                                </option>
+                                <option
+                                    value="Medea"
+                                    data-ar="26. المدية"
+                                    data-en="26. Médéa"
+                                >
+                                    26. المدية
+                                </option>
+                                <option
+                                    value="Mostaganem"
+                                    data-ar="27. مستغانم"
+                                    data-en="27. Mostaganem"
+                                >
+                                    27. مستغانم
+                                </option>
+                                <option
+                                    value="Msila"
+                                    data-ar="28. المسيلة"
+                                    data-en="28. M'Sila"
+                                >
+                                    28. المسيلة
+                                </option>
+                                <option
+                                    value="Mascara"
+                                    data-ar="29. معسكر"
+                                    data-en="29. Mascara"
+                                >
+                                    29. معسكر
+                                </option>
+                                <option
+                                    value="Ouargla"
+                                    data-ar="30. ورقلة"
+                                    data-en="30. Ouargla"
+                                >
+                                    30. ورقلة
+                                </option>
+                                <option
+                                    value="Oran"
+                                    data-ar="31. وهران"
+                                    data-en="31. Oran"
+                                >
+                                    31. وهران
+                                </option>
+                                <option
+                                    value="ElBayadh"
+                                    data-ar="32. البيض"
+                                    data-en="32. El Bayadh"
+                                >
+                                    32. البيض
+                                </option>
+                                <option
+                                    value="Illizi"
+                                    data-ar="33. إيليزي"
+                                    data-en="33. Illizi"
+                                >
+                                    33. إيليزي
+                                </option>
+                                <option
+                                    value="BordjBouArreridj"
+                                    data-ar="34. برج بوعريريج"
+                                    data-en="34. Bordj Bou Arréridj"
+                                >
+                                    34. برج بوعريريج
+                                </option>
+                                <option
+                                    value="Boumerdes"
+                                    data-ar="35. بومرداس"
+                                    data-en="35. Boumerdès"
+                                >
+                                    35. بومرداس
+                                </option>
+                                <option
+                                    value="ElTarf"
+                                    data-ar="36. الطارف"
+                                    data-en="36. El Tarf"
+                                >
+                                    36. الطارف
+                                </option>
+                                <option
+                                    value="Tindouf"
+                                    data-ar="37. تندوف"
+                                    data-en="37. Tindouf"
+                                >
+                                    37. تندوف
+                                </option>
+                                <option
+                                    value="Tissemsilt"
+                                    data-ar="38. تسمسيلت"
+                                    data-en="38. Tissemsilt"
+                                >
+                                    38. تسمسيلت
+                                </option>
+                                <option
+                                    value="ElOued"
+                                    data-ar="39. الوادي"
+                                    data-en="39. El Oued"
+                                >
+                                    39. الوادي
+                                </option>
+                                <option
+                                    value="Khenchela"
+                                    data-ar="40. خنشلة"
+                                    data-en="40. Khenchela"
+                                >
+                                    40. خنشلة
+                                </option>
+                                <option
+                                    value="SoukAhras"
+                                    data-ar="41. سوق أهراس"
+                                    data-en="41. Souk Ahras"
+                                >
+                                    41. سوق أهراس
+                                </option>
+                                <option
+                                    value="Tipaza"
+                                    data-ar="42. تيبازة"
+                                    data-en="42. Tipaza"
+                                >
+                                    42. تيبازة
+                                </option>
+                                <option
+                                    value="Mila"
+                                    data-ar="43. ميلة"
+                                    data-en="43. Mila"
+                                >
+                                    43. ميلة
+                                </option>
+                                <option
+                                    value="AinDefla"
+                                    data-ar="44. عين الدفلى"
+                                    data-en="44. Aïn Defla"
+                                >
+                                    44. عين الدفلى
+                                </option>
+                                <option
+                                    value="Naama"
+                                    data-ar="45. النعامة"
+                                    data-en="45. Naâma"
+                                >
+                                    45. النعامة
+                                </option>
+                                <option
+                                    value="AinTemouchent"
+                                    data-ar="46. عين تموشنت"
+                                    data-en="46. Aïn Témouchent"
+                                >
+                                    46. عين تموشنت
+                                </option>
+                                <option
+                                    value="Ghardaia"
+                                    data-ar="47. غرداية"
+                                    data-en="47. Ghardaïa"
+                                >
+                                    47. غرداية
+                                </option>
+                                <option
+                                    value="Relizane"
+                                    data-ar="48. غليزان"
+                                    data-en="48. Relizane"
+                                >
+                                    48. غليزان
+                                </option>
+                                <option
+                                    value="ElMghair"
+                                    data-ar="49. المغير"
+                                    data-en="49. El M'Ghair"
+                                >
+                                    49. المغير
+                                </option>
+                                <option
+                                    value="ElMenia"
+                                    data-ar="50. المنيعة"
+                                    data-en="50. El Menia"
+                                >
+                                    50. المنيعة
+                                </option>
+                                <option
+                                    value="OuledDjellal"
+                                    data-ar="51. أولاد جلال"
+                                    data-en="51. Ouled Djellal"
+                                >
+                                    51. أولاد جلال
+                                </option>
+                                <option
+                                    value="BordjBadjiMokhtar"
+                                    data-ar="52. برج باجي مختار"
+                                    data-en="52. Bordj Badji Mokhtar"
+                                >
+                                    52. برج باجي مختار
+                                </option>
+                                <option
+                                    value="BeniAbbes"
+                                    data-ar="53. بني عباس"
+                                    data-en="53. Béni Abbès"
+                                >
+                                    53. بني عباس
+                                </option>
+                                <option
+                                    value="Timimoun"
+                                    data-ar="54. تيميمون"
+                                    data-en="54. Timimoun"
+                                >
+                                    54. تيميمون
+                                </option>
+                                <option
+                                    value="Touggourt"
+                                    data-ar="55. تقرت"
+                                    data-en="55. Touggourt"
+                                >
+                                    55. تقرت
+                                </option>
+                                <option
+                                    value="Djanet"
+                                    data-ar="56. جانت"
+                                    data-en="56. Djanet"
+                                >
+                                    56. جانت
+                                </option>
+                                <option
+                                    value="InSalah"
+                                    data-ar="57. عين صالح"
+                                    data-en="57. In Salah"
+                                >
+                                    57. عين صالح
+                                </option>
+                                <option
+                                    value="InyGuezzam"
+                                    data-ar="58. إن قزام"
+                                    data-en="58. In Guezzam"
+                                >
+                                    58. إن قزام
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Prayer Countdown -->
+                <div class="countdown-section">
+                    <div class="countdown-card">
+                        <i class="fas fa-hourglass-half"></i>
+                        <div class="countdown-info">
+                            <h3
+                                class="countdown-title"
+                                data-ar="الوقت المتبقي للصلاة التالية"
+                                data-en="Time until next prayer"
+                            >
+                                الوقت المتبقي للصلاة التالية
+                            </h3>
+                            <div class="countdown-display">
+                                <div
+                                    class="next-prayer-name"
+                                    id="nextPrayerName"
+                                ></div>
+                                <div
+                                    class="countdown-time"
+                                    id="countdownTime"
+                                ></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prayer Times -->
+                <div class="prayer-times-section">
+                    <h2
+                        class="section-title"
+                        data-ar="مواقيت الصلاة"
+                        data-en="Prayer Times"
+                    >
+                        مواقيت الصلاة
+                    </h2>
+                    <div class="prayer-grid" id="prayerGrid">
+                        <!-- Prayer times will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Loading Spinner -->
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p
+                        data-ar="جاري تحميل المواقيت..."
+                        data-en="Loading prayer times..."
+                    >
+                        جاري تحميل المواقيت...
+                    </p>
+                </div>
+            </main>
+        </div>
+
+        <script src="node_modules/axios/dist/axios.min.js"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
